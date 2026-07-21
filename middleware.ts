@@ -3,24 +3,14 @@ import { updateSession } from '@/lib/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const userAgent = request.headers.get('user-agent') || ''
-  const isMobile = /mobile/i.test(userAgent)
 
-  // 1. Instant Redirection Logic (Optimized)
-  if (pathname === '/') {
-    const target = isMobile ? '/m/home' : '/dashboard'
-    return NextResponse.redirect(new URL(target, request.url))
+  // NFR-SEC-8: Exclude API routes from session middleware.
+  // API endpoints handle their own authentication via Authorization Bearer token header.
+  if (pathname.startsWith('/api/v1/')) {
+    return NextResponse.next()
   }
 
-  // Enforcement for main entry points
-  if (isMobile && pathname === '/dashboard') {
-    return NextResponse.redirect(new URL('/m/home', request.url))
-  }
-  if (!isMobile && pathname === '/m/home') {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
-
-  // Always run updateSession.
+  // Always run updateSession on other web routes to keep Supabase session fresh.
   const response = await updateSession(request)
 
   // Forward pathname for layout logic
@@ -32,10 +22,12 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match ALL request paths EXCEPT:
-     * - /api/onboarding/* public API endpoint
-     * - _next internals and static files
+     * Match all request paths except for:
+     * - /api/v1/*
+     * - /m/*
+     * - /api/onboarding/*
+     * - _next/static, _next/image, favicon.ico, and static assets
      */
-    '/((?!api/onboarding|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api/v1|m|api/onboarding|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }
