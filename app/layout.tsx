@@ -1,32 +1,19 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import DeviceRedirector from "@/components/DeviceRedirector";
-import { Analytics } from '@vercel/analytics/next';
-
-const inter = Inter({ 
-  subsets: ["latin"], 
-  variable: "--font-sans" 
-});
 
 export const metadata: Metadata = {
-  title: "Mealiez",
-  description: "Your meal planning app",
+  title: "Mealiez Online Ordering",
+  description: "Consumer marketplace for meal planning and ordering",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
-      <body className={inter.className}>
-        <DeviceRedirector />
-        {children}
-        <Analytics />
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
