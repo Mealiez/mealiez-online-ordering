@@ -1,18 +1,44 @@
-import "server-only";
+import 'server-only'
 
-export type OrderState = 'PENDING' | 'PAID' | 'CONFIRMED' | 'PREPARING' | 'OUT_FOR_DELIVERY' | 'DELIVERED' | 'CANCELLED' | 'REFUNDED';
+export type OrderStatus =
+  | 'pending_payment'
+  | 'placed'
+  | 'preparing'
+  | 'ready'
+  | 'delivered'
+  | 'cancelled'
 
-export const VALID_TRANSITIONS: Record<OrderState, OrderState[]> = {
-  PENDING: ['PAID', 'CANCELLED'],
-  PAID: ['CONFIRMED', 'CANCELLED', 'REFUNDED'],
-  CONFIRMED: ['PREPARING', 'CANCELLED', 'REFUNDED'],
-  PREPARING: ['OUT_FOR_DELIVERY', 'CANCELLED', 'REFUNDED'],
-  OUT_FOR_DELIVERY: ['DELIVERED', 'CANCELLED', 'REFUNDED'],
-  DELIVERED: [],
-  CANCELLED: [],
-  REFUNDED: [],
-};
+// FR-ORD-7: All valid transitions
+const VALID_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  pending_payment: ['placed', 'cancelled'],
+  placed:          ['preparing', 'cancelled'],
+  preparing:       ['ready', 'cancelled'],
+  ready:           ['delivered'],
+  delivered:       [],  // terminal
+  cancelled:       [],  // terminal
+}
 
-export function isValidTransition(from: OrderState, to: OrderState): boolean {
-  return VALID_TRANSITIONS[from]?.includes(to) || false;
+export function isValidTransition(
+  from: OrderStatus,
+  to: OrderStatus
+): boolean {
+  return VALID_TRANSITIONS[from].includes(to)
+}
+
+export function getValidNextStatuses(
+  current: OrderStatus
+): OrderStatus[] {
+  return VALID_TRANSITIONS[current]
+}
+
+export function isTerminalStatus(status: OrderStatus): boolean {
+  return status === 'delivered' || status === 'cancelled'
+}
+
+export function canConsumerCancel(status: OrderStatus): boolean {
+  return status === 'pending_payment' || status === 'placed'
+}
+
+export function canStaffCancel(status: OrderStatus): boolean {
+  return status === 'pending_payment' || status === 'placed' || status === 'preparing'
 }
