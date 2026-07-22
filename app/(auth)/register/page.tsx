@@ -1,10 +1,5 @@
-import { getCurrentUser } from '@/lib/auth/session'
-import { redirect } from 'next/navigation'
-import RegisterForm from './RegisterForm'
+import PathChooser from "./PathChooser";
 
-export default async function RegisterPage() {
-  const user = await getCurrentUser()
-  if (user) redirect('/dashboard')
-
-  return <RegisterForm />
+export default function RegisterPage() {
+  return <PathChooser />;
 }
