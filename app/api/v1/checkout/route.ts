@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 
     const unavailableItems = []
     for (const item of cart.cart_items) {
-      const mi = item.menu_items
+      const mi = item.menu_items as any
       if (!mi || Array.isArray(mi)) {
         return apiError('Invalid menu item data', 500)
       }
