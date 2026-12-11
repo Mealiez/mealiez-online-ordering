@@ -45,46 +45,11 @@ export default function ConsumerDashboardPage() {
       const currentUser = await getClientUser();
       setUser(currentUser);
 
-      // 1. Load wallet balance
-      const cachedBalance = localStorage.getItem("mealiez_wallet_balance");
-      setWalletBalance(cachedBalance ? Number(cachedBalance) : 250.00);
-
-      // 2. Load active subscription
-      const storedSubs = localStorage.getItem("mealiez_mock_subscriptions");
-      if (storedSubs) {
-        try {
-          const subs = JSON.parse(storedSubs);
-          const active = subs.find((s: any) => s.status === "active");
-          if (active) setActivePlan(active);
-        } catch (e) {}
-      } else {
-        setActivePlan({
-          planName: "Weekly North Indian Deluxe Meal Plan",
-          tenantName: "Dilli Rasoi Mess",
-          endsAt: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toLocaleDateString()
-        });
-      }
-
-      // 3. Load orders count & recent orders
-      const storedOrders = localStorage.getItem("mealiez_mock_orders");
-      if (storedOrders) {
-        try {
-          const orders = JSON.parse(storedOrders);
-          setTotalOrders(orders.length);
-          setRecentOrders(orders.slice(0, 3));
-        } catch (e) {}
-      } else {
-        setTotalOrders(1);
-        setRecentOrders([
-          {
-            id: "ord_init123",
-            tenantName: "Dilli Rasoi Mess",
-            status: "delivered",
-            total: 215.00,
-            placedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleDateString()
-          }
-        ]);
-      }
+      // 1. No mock wallet/subscription/order fallbacks; preserve read-only schedule prefs
+      setWalletBalance(0);
+      setActivePlan(null);
+      setTotalOrders(0);
+      setRecentOrders([]);
 
       // 4. Load today's skipped calendar data
       const currentMonth = new Date().getMonth();

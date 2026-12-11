@@ -76,30 +76,6 @@ export default function SubscriptionsPage() {
       }
     }
 
-    // Load local storage mock fallback
-    if (list.length === 0) {
-      const stored = localStorage.getItem("mealiez_mock_subscriptions");
-      if (stored) {
-        try {
-          list = JSON.parse(stored);
-        } catch (e) {}
-      } else {
-        // Sample seed plan
-        list = [
-          {
-            id: "sub_demo",
-            planName: "Weekly North Indian Deluxe Meal Plan",
-            tenantName: "Dilli Rasoi Mess",
-            status: "active",
-            startedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-            endsAt: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toLocaleDateString(),
-            price: 650.00
-          }
-        ];
-        localStorage.setItem("mealiez_mock_subscriptions", JSON.stringify(list));
-      }
-    }
-
     setSubscriptions(list);
 
     // Load skipped days & preferences
@@ -145,29 +121,9 @@ export default function SubscriptionsPage() {
     }, 8000);
   };
 
-  const toggleSubscriptionStatus = async (subId: string, currentStatus: string) => {
-    const nextStatus = currentStatus === "active" ? "cancelled" : "active";
-    
-    // Update locally
-    const updated = subscriptions.map(sub => {
-      if (sub.id === subId) {
-        return { ...sub, status: nextStatus };
-      }
-      return sub;
-    });
-    setSubscriptions(updated);
-    localStorage.setItem("mealiez_mock_subscriptions", JSON.stringify(updated));
-
-    // Update in Supabase if logged in
-    if (user?.id) {
-      try {
-        const supabase = createClient();
-        await supabase
-          .from("subscriptions")
-          .update({ status: nextStatus })
-          .eq("id", subId);
-      } catch (e) {}
-    }
+  const toggleSubscriptionStatus = async (_subId: string, _currentStatus: string) => {
+    // 01.07 containment: direct client/localStorage subscription activation or status mutation is disabled
+    return;
   };
 
   const prevMonth = () => {
@@ -244,18 +200,11 @@ export default function SubscriptionsPage() {
                 <CardFooter className="p-4 flex gap-2">
                   <Button
                     onClick={() => toggleSubscriptionStatus(sub.id, sub.status)}
-                    variant={sub.status === "active" ? "outline" : "default"}
+                    disabled
+                    variant="outline"
                     className="w-full text-xs font-semibold h-9"
                   >
-                    {sub.status === "active" ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5 mr-1.5" /> Pause Plan
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5 mr-1.5" /> Resume Plan
-                      </>
-                    )}
+                    Manage via Verified Billing (Pending)
                   </Button>
                 </CardFooter>
               </Card>

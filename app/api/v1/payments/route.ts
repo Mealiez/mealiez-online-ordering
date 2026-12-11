@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { z } from 'zod'
 import { withCors } from '@/lib/api/middleware'
+import { getCheckoutAvailability } from '@/lib/commerce/checkout-gate'
 
-const apiError = (message: string, status: number = 500, details?: any) => {
-  return withCors(NextResponse.json({ error: message, details }, { status }))
+const apiError = (code: string, message: string, status: number = 500) => {
+  return withCors(NextResponse.json({ error: { code, message } }, { status }))
 }
 
 const getAuthUser = async (request: Request) => {
@@ -19,68 +19,22 @@ const getAuthUser = async (request: Request) => {
   )
   const { data: { user }, error } = await supabaseAdmin.auth.getUser(token)
   if (error || !user) return null
-  return { user, supabase: supabaseAdmin }
+  return { user }
 }
-
-const PaymentInitiateSchema = z.object({
-  order_id: z.string().uuid()
-})
 
 export async function POST(request: Request) {
   try {
     const auth = await getAuthUser(request)
-    if (!auth) return apiError('Unauthorized', 401)
-    const { user, supabase } = auth
+    if (!auth) return apiError('UNAUTHENTICATED', 'Unauthorized', 401)
 
-    const body = await request.json()
-    const parsed = PaymentInitiateSchema.safeParse(body)
-    if (!parsed.success) return apiError('Validation failed', 400, parsed.error.format())
-    const { order_id } = parsed.data
-
-    const { data: order, error: orderError } = await supabase
-      .from('orders')
-      .select('id, total, status, tenant_id')
-      .eq('id', order_id)
-      .eq('user_id', user.id)
-      .single()
-
-    if (orderError || !order) {
-      return apiError('Order not found', 404)
+    // 01.07 containment: disable mock payment initiation until real Razorpay Orders API (Phase 08)
+    const availability = getCheckoutAvailability()
+    if (!availability.available) {
+      return apiError(availability.code, availability.message, availability.status)
     }
 
-    if (order.status !== 'pending_payment') {
-      return apiError('Order is not in pending_payment state', 409, { current_status: order.status })
-    }
-
-    // Mock payment adapter
-    const paymentProvider = 'razorpay'
-    const paymentRef = `pay_${Date.now()}_${Math.random().toString(36).substring(7)}`
-
-    const { error: insertError } = await supabase
-      .from('payments')
-      .insert({
-        order_id: order.id,
-        provider: paymentProvider,
-        provider_ref: paymentRef,
-        status: 'initiated',
-        amount: order.total
-      })
-
-    if (insertError) {
-      return apiError('Failed to initiate payment', 500, insertError)
-    }
-
-    return withCors(NextResponse.json({
-      orderId: order.id,
-      status: 'pending_payment',
-      total: Number(order.total),
-      paymentIntent: {
-        provider: paymentProvider,
-        clientSecret: `mock_secret_${paymentRef}`,
-        paymentRef: paymentRef
-      }
-    }, { status: 200 }))
+    return apiError('PAYMENT_GATEWAY_UNAVAILABLE', 'Payment initiation is unavailable.', 503)
   } catch (error: any) {
-    return apiError(error.message, 500)
+    return apiError('INTERNAL_ERROR', error?.message || 'Internal Server Error', 500)
   }
 }

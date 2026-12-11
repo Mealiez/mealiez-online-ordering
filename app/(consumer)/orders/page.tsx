@@ -83,32 +83,6 @@ export default function OrdersPage() {
       }
     }
 
-    // Local Storage Mock fallback
-    if (fetchedOrders.length === 0) {
-      const stored = localStorage.getItem("mealiez_mock_orders");
-      if (stored) {
-        try {
-          fetchedOrders = JSON.parse(stored);
-        } catch (e) {}
-      } else {
-        // Sample seed order
-        fetchedOrders = [
-          {
-            id: "ord_init123",
-            tenantName: "Dilli Rasoi Mess",
-            status: "delivered",
-            total: 215.00,
-            placedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleString(),
-            items: [
-              { name: "Executive Veg Thali", price: 150.00, qty: 1, details: "Paneer, Dal Makhani, Roti, Rice" },
-              { name: "Sweet Lassi", price: 35.00, qty: 1, details: "Chilled yogurt shake" }
-            ]
-          }
-        ];
-        localStorage.setItem("mealiez_mock_orders", JSON.stringify(fetchedOrders));
-      }
-    }
-
     setOrders(fetchedOrders);
     setLoading(false);
   };
