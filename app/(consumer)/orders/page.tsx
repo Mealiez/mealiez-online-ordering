@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { History, RefreshCw, ChevronDown, ChevronUp, ShoppingBag, Calendar, Star, CheckCircle, ArrowRight } from "lucide-react";
+import { History, RefreshCw, ChevronDown, ChevronUp, ShoppingBag, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -80,32 +80,6 @@ export default function OrdersPage() {
         }
       } catch (e) {
         console.error("Supabase orders query failed", e);
-      }
-    }
-
-    // Local Storage Mock fallback
-    if (fetchedOrders.length === 0) {
-      const stored = localStorage.getItem("mealiez_mock_orders");
-      if (stored) {
-        try {
-          fetchedOrders = JSON.parse(stored);
-        } catch (e) {}
-      } else {
-        // Sample seed order
-        fetchedOrders = [
-          {
-            id: "ord_init123",
-            tenantName: "Dilli Rasoi Mess",
-            status: "delivered",
-            total: 215.00,
-            placedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleString(),
-            items: [
-              { name: "Executive Veg Thali", price: 150.00, qty: 1, details: "Paneer, Dal Makhani, Roti, Rice" },
-              { name: "Sweet Lassi", price: 35.00, qty: 1, details: "Chilled yogurt shake" }
-            ]
-          }
-        ];
-        localStorage.setItem("mealiez_mock_orders", JSON.stringify(fetchedOrders));
       }
     }
 
@@ -259,16 +233,6 @@ export default function OrdersPage() {
                         >
                           Reorder Items
                         </Button>
-                        {order.status === "delivered" && (
-                          <Link href={`/marketplace`} onClick={(e) => e.stopPropagation()}>
-                            <Button 
-                              size="sm"
-                              className="h-9 px-4 font-semibold text-xs bg-blue-600 hover:bg-blue-700 text-white"
-                            >
-                              <Star className="w-3.5 h-3.5 mr-1 text-yellow-300 fill-yellow-300" /> Write Review
-                            </Button>
-                          </Link>
-                        )}
                       </div>
                     </div>
                   </div>

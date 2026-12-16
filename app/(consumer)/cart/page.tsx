@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ShoppingBag, Plus, Minus, Trash2, ArrowRight, Tag, AlertCircle, ShoppingCart } from "lucide-react";
+import { Plus, Minus, Trash2, ArrowRight, AlertCircle, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,10 +25,6 @@ interface Cart {
 
 export default function CartPage() {
   const [cart, setCart] = useState<Cart | null>(null);
-  const [couponCode, setCouponCode] = useState("");
-  const [discount, setDiscount] = useState(0);
-  const [couponError, setCouponError] = useState("");
-  const [couponApplied, setCouponApplied] = useState("");
 
   useEffect(() => {
     loadCart();
@@ -77,41 +73,15 @@ export default function CartPage() {
     window.dispatchEvent(new Event("mealiez_cart_updated"));
   };
 
-  const applyCoupon = () => {
-    setCouponError("");
-    setDiscount(0);
-    setCouponApplied("");
-
-    if (!cart) return;
-    const code = couponCode.trim().toUpperCase();
-
-    if (code === "MEALIEZ10") {
-      setDiscount(0.10); // 10% off
-      setCouponApplied("MEALIEZ10");
-    } else if (code === "FREE50") {
-      setDiscount(50); // flat 50 Rs off
-      setCouponApplied("FREE50");
-    } else {
-      setCouponError("Invalid coupon code. Try MEALIEZ10 or FREE50");
-    }
-  };
-
-  const removeCoupon = () => {
-    setCouponApplied("");
-    setDiscount(0);
-    setCouponCode("");
-  };
-
   const getSubtotal = () => {
     if (!cart) return 0;
     return cart.items.reduce((acc, item) => acc + item.price * item.qty, 0);
   };
 
   const subtotal = getSubtotal();
-  const calculatedDiscount = discount <= 1 ? subtotal * discount : discount;
   const deliveryFee = subtotal > 0 ? 30 : 0;
   const gstTax = subtotal * 0.05; // 5% GST on meals
-  const grandTotal = Math.max(0, subtotal - calculatedDiscount + deliveryFee + gstTax);
+  const grandTotal = Math.max(0, subtotal + deliveryFee + gstTax);
 
   if (!cart || cart.items.length === 0) {
     return (
@@ -225,14 +195,7 @@ export default function CartPage() {
                   <span>Subtotal</span>
                   <span className="font-semibold text-gray-800 dark:text-gray-200">₹{subtotal.toFixed(2)}</span>
                 </div>
-                
-                {calculatedDiscount > 0 && (
-                  <div className="flex justify-between text-green-600 dark:text-green-400">
-                    <span className="flex items-center gap-1">Discount Coupon ({couponApplied})</span>
-                    <span className="font-semibold">-₹{calculatedDiscount.toFixed(2)}</span>
-                  </div>
-                )}
-                
+
                 <div className="flex justify-between text-gray-600 dark:text-gray-400">
                   <span>Delivery Charges</span>
                   <span className="font-semibold text-gray-800 dark:text-gray-200">₹{deliveryFee.toFixed(2)}</span>
@@ -247,36 +210,6 @@ export default function CartPage() {
                   <span>Grand Total</span>
                   <span>₹{grandTotal.toFixed(2)}</span>
                 </div>
-              </div>
-
-              {/* Coupon inputs */}
-              <div className="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-2">
-                <label className="text-xs font-bold text-gray-500 uppercase flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5" /> Apply Coupon
-                </label>
-                {couponApplied ? (
-                  <div className="p-3 bg-green-50 dark:bg-green-950/20 text-green-800 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-900/50 flex justify-between items-center text-xs">
-                    <div>
-                      <span className="font-bold">{couponApplied}</span> applied! (₹{calculatedDiscount.toFixed(0)} saved)
-                    </div>
-                    <button onClick={removeCoupon} className="font-bold underline text-red-500 hover:text-red-600">Remove</button>
-                  </div>
-                ) : (
-                  <div className="flex gap-2">
-                    <input 
-                      type="text" 
-                      value={couponCode}
-                      onChange={e => setCouponCode(e.target.value)}
-                      placeholder="e.g. MEALIEZ10"
-                      className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-sm dark:bg-gray-950 dark:border-gray-800"
-                    />
-                    <Button onClick={applyCoupon} size="sm" className="bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900">Apply</Button>
-                  </div>
-                )}
-                {couponError && <p className="text-xs text-red-500 font-medium">{couponError}</p>}
-                {!couponApplied && (
-                  <p className="text-[10px] text-gray-400">Tip: Use code <span className="font-bold">MEALIEZ10</span> for 10% off or <span className="font-bold">FREE50</span> for ₹50 off</p>
-                )}
               </div>
             </CardContent>
             <CardFooter className="bg-gray-50 dark:bg-gray-950/50 p-6 border-t">

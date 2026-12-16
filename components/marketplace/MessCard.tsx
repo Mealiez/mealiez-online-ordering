@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Star, MapPin, ChevronRight } from 'lucide-react'
+import { MapPin, ChevronRight } from 'lucide-react'
 
 interface MessCardProps {
   tenant: {
@@ -21,8 +21,6 @@ interface MessCardProps {
 
 export default function MessCard({ tenant }: MessCardProps) {
   const cheapestPlan = tenant.plans?.reduce((min, p) => p.price < min.price ? p : min, tenant.plans[0])
-  const ratingAvg = tenant.rating?.average || 0
-  const ratingCount = tenant.rating?.count || 0
   const fallbackImage = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&auto=format&fit=crop&q=80"
 
   return (
@@ -34,12 +32,6 @@ export default function MessCard({ tenant }: MessCardProps) {
           alt={tenant.name} 
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
         />
-        {ratingCount > 0 && (
-          <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-gray-900 px-2.5 py-1 rounded-xl text-xs font-black shadow-lg flex items-center gap-1 border border-white/10">
-            <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400 shrink-0" />
-            {ratingAvg.toFixed(1)} <span className="text-gray-400 font-normal">({ratingCount})</span>
-          </div>
-        )}
       </div>
 
       <CardHeader className="pb-2 pt-5">

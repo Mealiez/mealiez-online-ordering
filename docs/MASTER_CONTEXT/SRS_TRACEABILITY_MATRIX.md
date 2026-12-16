@@ -1,0 +1,175 @@
+# Working traceability matrix
+
+This is a phase-level mapping, not certified exhaustive requirement-ID coverage. Prompt 01.02 completes exact ID mapping against current source.
+
+| SRS area | Prompt phases |
+|---|---|
+| Identity/account | 02–04, 12 |
+| Marketplace FR-MKT | 06, 10 |
+| Orders FR-ORD | 07–09, 12 |
+| Subscription FR-SUB | 11, 12 |
+| ERP FR-ERP | 03, 10, 13 |
+| Payments and refunds | 08–09 |
+| Security and performance NFR | 01–05, 07–09, 13 |
+| Deferred wallet/coupons/reviews | 01.08 |
+
+- 01.01: locked plan §1, §2, §14 — Capture current branch, HEAD and tracked source inventory
+- 01.02: locked plan §1, §2, §14 — Map existing features against SRS and locked ADRs
+- 01.03: locked plan §1, §2, §14 — Establish development branch and rollback checkpoint
+- 01.04: locked plan §1, §2, §14 — Run baseline dependency installation, lint, typecheck and build
+- 01.05: locked plan §1, §2, §14 — Audit inherited ERP dependencies and route usage
+- 01.06: locked plan §1, §2, §14 — Contain unsafe platform administrator authorization
+- 01.07: locked plan §1, §2, §14 — Disable mock financial success paths
+- 01.08: locked plan §1, §2, §14 — Disable deferred wallet, coupon and review entry points
+- 01.09: locked plan §1, §2, §14 — Clean obsolete generated files and unused inherited code
+- 01.10: locked plan §1, §2, §14 — Update repository documentation and development baseline
+- 02.01: locked plan §1, §7, §14 — Audit current Supabase projects and environment references
+- 02.02: locked plan §1, §7, §14 — Inventory actual ERP schema and legacy identity mappings
+- 02.03: locked plan §1, §7, §14 — Audit existing ordering SQL migrations and migration ledger
+- 02.04: locked plan §1, §7, §14 — Establish canonical shared migration ownership
+- 02.05: locked plan §1, §7, §14 — Provision or verify isolated DEV Supabase
+- 02.06: locked plan §1, §7, §14 — Contain inherited cron jobs, functions and external side effects
+- 02.07: locked plan §1, §7, §14 — Sanitize development data and configure test identities
+- 02.08: locked plan §1, §7, §14 — Configure environment validation and production connection safeguards
+- 02.09: locked plan §1, §7, §14 — Configure Razorpay test and notification environments
+- 02.10: locked plan §1, §7, §14 — Audit database constraints, indexes and storage buckets
+- 02.11: locked plan §1, §7, §14 — Prepare additive schema migration and rollback strategy
+- 02.12: locked plan §1, §7, §14 — Verify DEV ordering and ERP database compatibility
+- 03.01: locked plan §4, §5, §9 — Define V2 identity schema and legacy compatibility contract
+- 03.02: locked plan §4, §5, §9 — Implement global profiles schema
+- 03.03: locked plan §4, §5, §9 — Implement tenant_users membership schema
+- 03.04: locked plan §4, §5, §9 — Implement role and permission registry
+- 03.05: locked plan §4, §5, §9 — Implement platform_admins authorization
+- 03.06: locked plan §4, §5, §9 — Implement independent membership provenance
+- 03.07: locked plan §4, §5, §9 — Preserve and backfill legacy public.users identity mapping
+- 03.08: locked plan §4, §5, §9 — Implement tenant membership backfill
+- 03.09: locked plan §4, §5, §9 — Develop request-scoped tenant authorization
+- 03.10: locked plan §4, §5, §9 — Develop caller-scoped Supabase client factory
+- 03.11: locked plan §4, §5, §9 — Refactor global authentication and tenant guards
+- 03.12: locked plan §4, §5, §9 — Replace JWT-only role authorization
+- 03.13: locked plan §4, §5, §9 — Implement identity and membership RLS
+- 03.14: locked plan §4, §5, §9 — Implement permission-protected tenant access
+- 03.15: locked plan §4, §5, §9 — Implement authorization audit logs
+- 03.16: locked plan §4, §5, §9 — Execute V2 security, migration and ERP compatibility tests
+- 04.01: locked plan §5, §9, §10 — Restore existing LoginForm implementation
+- 04.02: locked plan §5, §9, §10 — Refactor consumer registration and session creation
+- 04.03: locked plan §5, §9, §10 — Implement email verification and approved registration methods
+- 04.04: locked plan §5, §9, §10 — Implement password recovery and reset
+- 04.05: locked plan §5, §9, §10 — Refactor Supabase SSR session lifecycle
+- 04.06: locked plan §5, §9, §10 — Implement secure authentication callbacks and redirect validation
+- 04.07: locked plan §5, §9, §10 — Implement global account path selection
+- 04.08: locked plan §5, §9, §10 — Refactor consumer profile initialization
+- 04.09: locked plan §5, §9, §10 — Refactor existing business-owner onboarding
+- 04.10: locked plan §5, §9, §10 — Integrate tenant creation and SaaS plan selection
+- 04.11: locked plan §5, §9, §10 — Implement cross-subdomain SSO proof of concept
+- 04.12: locked plan §5, §9, §10 — Validate logout, session expiry and ERP redirect behavior
+- 05.01: locked plan §3, §6, §14 — Inventory existing Commerce API routes and consumers
+- 05.02: locked plan §3, §6, §14 — Introduce modular domain application and infrastructure boundaries
+- 05.03: locked plan §3, §6, §14 — Define OpenAPI v1 contract
+- 05.04: locked plan §3, §6, §14 — Implement shared DTOs and Zod validation
+- 05.05: locked plan §3, §6, §14 — Standardize API errors and request identifiers
+- 05.06: locked plan §3, §6, §14 — Implement reusable API authentication and permission middleware
+- 05.07: locked plan §3, §6, §14 — Implement CORS and origin security policy
+- 05.08: locked plan §3, §6, §14 — Implement distributed rate limiting
+- 05.09: locked plan §3, §6, §14 — Implement API logging and sensitive-data redaction
+- 05.10: locked plan §3, §6, §14 — Introduce contract testing and typed client generation
+- 06.01: locked plan §4, §6, §10 — Audit existing marketplace screens and mock-data dependencies
+- 06.02: locked plan §4, §6, §10 — Implement marketplace listing schema compatibility
+- 06.03: locked plan §4, §6, §10 — Refactor public marketplace listing API
+- 06.04: locked plan §4, §6, §10 — Implement pagination and deterministic sorting
+- 06.05: locked plan §4, §6, §10 — Refactor nearby mess discovery and location handling
+- 06.06: locked plan §4, §6, §10 — Implement cuisine and price filters
+- 06.07: locked plan §4, §6, §10 — Complete search and search-state management
+- 06.08: locked plan §4, §6, §10 — Refactor mess detail API
+- 06.09: locked plan §4, §6, §10 — Complete mess profile and operating-hours presentation
+- 06.10: locked plan §4, §6, §10 — Implement cover-image storage and upload security
+- 06.11: locked plan §4, §6, §10 — Implement public read caching and invalidation
+- 06.12: locked plan §4, §6, §10 — Connect existing marketplace UI to real API responses
+- 07.01: locked plan §4, §6, §13 — Audit existing menu cart and pricing implementation
+- 07.02: locked plan §4, §6, §13 — Align menu and menu-item schema
+- 07.03: locked plan §4, §6, §13 — Implement staff-authorized menu CRUD
+- 07.04: locked plan §4, §6, §13 — Implement item availability and scheduling rules
+- 07.05: locked plan §4, §6, §13 — Implement menu image storage policies
+- 07.06: locked plan §4, §6, §13 — Refactor menu browsing APIs and existing UI
+- 07.07: locked plan §4, §6, §13 — Refactor cart schema and single-mess constraints
+- 07.08: locked plan §4, §6, §13 — Refactor add-to-cart endpoint
+- 07.09: locked plan §4, §6, §13 — Implement quantity updates and item removal
+- 07.10: locked plan §4, §6, §13 — Implement cart retrieval and tenant-switch behavior
+- 07.11: locked plan §4, §6, §13 — Refactor pricing to integer paise and server-side totals
+- 07.12: locked plan §4, §6, §13 — Replace unsafe stock decrement RPC
+- 07.13: locked plan §4, §6, §13 — Implement atomic stock reservations and expiry
+- 07.14: locked plan §4, §6, §13 — Test cart ownership stock races and pricing invariants
+- 08.01: locked plan §4, §6, §8, §13 — Audit existing checkout and payment adapter code
+- 08.02: locked plan §4, §6, §8, §13 — Finalize fulfillment merchant-of-record and tax verification gates
+- 08.03: locked plan §4, §6, §8, §13 — Implement checkout and payment schema compatibility
+- 08.04: locked plan §4, §6, §8, §13 — Implement checkout idempotency
+- 08.05: locked plan §4, §6, §8, §13 — Implement tenant online-ordering feature gate
+- 08.06: locked plan §4, §6, §8, §13 — Implement atomic pending-order creation
+- 08.07: locked plan §4, §6, §8, §13 — Implement immutable order-item and pricing snapshots
+- 08.08: locked plan §4, §6, §8, §13 — Implement Razorpay server-side client
+- 08.09: locked plan §4, §6, §8, §13 — Implement Razorpay Orders API adapter
+- 08.10: locked plan §4, §6, §8, §13 — Refactor checkout endpoint and payment response contract
+- 08.11: locked plan §4, §6, §8, §13 — Integrate Razorpay Standard Checkout into existing UI
+- 08.12: locked plan §4, §6, §8, §13 — Implement secure payment-return signature verification
+- 08.13: locked plan §4, §6, §8, §13 — Implement raw-body webhook signature verification
+- 08.14: locked plan §4, §6, §8, §13 — Implement durable webhook event inbox
+- 08.15: locked plan §4, §6, §8, §13 — Implement atomic and idempotent payment settlement
+- 08.16: locked plan §4, §6, §8, §13 — Implement payment failure and stock-release processing
+- 08.17: locked plan §4, §6, §8, §13 — Implement reconciliation and expired-payment recovery
+- 08.18: locked plan §4, §6, §8, §13 — Test complete Razorpay sandbox lifecycle
+- 09.01: locked plan §4, §6, §8, §13 — Audit existing order routes and state-machine utilities
+- 09.02: locked plan §4, §6, §8, §13 — Align order and payment state machines
+- 09.03: locked plan §4, §6, §8, §13 — Implement immutable order event history
+- 09.04: locked plan §4, §6, §8, §13 — Refactor consumer order-history API
+- 09.05: locked plan §4, §6, §8, §13 — Implement consumer order-detail API
+- 09.06: locked plan §4, §6, §8, §13 — Implement tenant-scoped staff order queue API
+- 09.07: locked plan §4, §6, §8, §13 — Implement authorized order-status transitions
+- 09.08: locked plan §4, §6, §8, §13 — Implement optimistic concurrency and stale-update handling
+- 09.09: locked plan §4, §6, §8, §13 — Implement approved cancellation policy
+- 09.10: locked plan §4, §6, §8, §13 — Implement Razorpay refund requests
+- 09.11: locked plan §4, §6, §8, §13 — Implement refund settlement and reconciliation
+- 09.12: locked plan §4, §6, §8, §13 — Test order ownership status races and refund limits
+- 10.01: locked plan §3, §6, §9 — Audit existing mealiez-saas integration points
+- 10.02: locked plan §3, §6, §9 — Implement typed services/commerce.ts SDK
+- 10.03: locked plan §3, §6, §9 — Implement authenticated ERP API forwarding
+- 10.04: locked plan §3, §6, §9 — Implement ERP online-ordering feature navigation
+- 10.05: locked plan §3, §6, §9 — Develop staff order queue dashboard
+- 10.06: locked plan §3, §6, §9 — Develop incoming-order counters and acknowledgement
+- 10.07: locked plan §3, §6, §9 — Develop order details and fulfillment controls
+- 10.08: locked plan §3, §6, §9 — Integrate ERP online-menu management
+- 10.09: locked plan §3, §6, §9 — Integrate marketplace listing settings
+- 10.10: locked plan §3, §6, §9 — Implement tenant feature enablement and disablement behavior
+- 10.11: locked plan §3, §6, §9 — Integrate authorized customer information views
+- 10.12: locked plan §3, §6, §9 — Execute cross-repository contract and ERP regression tests
+- 11.01: locked plan §4, §6, §8, §9 — Audit existing subscription and join_mess implementation
+- 11.02: locked plan §4, §6, §8, §9 — Align meal-plan schema and plan management
+- 11.03: locked plan §4, §6, §8, §9 — Implement subscription entitlement schema
+- 11.04: locked plan §4, §6, §8, §9 — Enforce one active paid consumer subscription
+- 11.05: locked plan §4, §6, §8, §9 — Implement subscription checkout initiation
+- 11.06: locked plan §4, §6, §8, §9 — Integrate subscription payments with Razorpay
+- 11.07: locked plan §4, §6, §8, §9 — Implement pending-confirmation subscription state
+- 11.08: locked plan §4, §6, §8, §9 — Implement verified entitlement activation
+- 11.09: locked plan §4, §6, §8, §9 — Implement membership provenance and independent access preservation
+- 11.10: locked plan §4, §6, §8, §9 — Implement expiry and cancellation processing
+- 11.11: locked plan §4, §6, §8, §9 — Integrate My Mess Dashboard and entitlement-aware SSO
+- 11.12: locked plan §4, §6, §8, §9 — Test subscription lifecycle and membership isolation
+- 12.01: locked plan §10, §11 — Audit existing consumer layouts and navigation
+- 12.02: locked plan §10, §11 — Complete marketplace responsive and accessibility improvements
+- 12.03: locked plan §10, §11 — Complete menu and cart interaction states
+- 12.04: locked plan §10, §11 — Complete checkout loading failure and confirming screens
+- 12.05: locked plan §10, §11 — Complete order history and tracking interface
+- 12.06: locked plan §10, §11 — Complete account and profile settings
+- 12.07: locked plan §10, §11 — Complete subscription management and My Mess navigation
+- 12.08: locked plan §10, §11 — Implement notification outbox and delivery worker
+- 12.09: locked plan §10, §11 — Integrate Resend transactional notifications
+- 12.10: locked plan §10, §11 — Remove remaining mock data and harden PWA behavior
+- 13.01: locked plan §13, §14 — Consolidate unit database and API contract test suites
+- 13.02: locked plan §13, §14 — Implement end-to-end consumer and ERP workflow tests
+- 13.03: locked plan §13, §14 — Execute authorization RLS and storage security tests
+- 13.04: locked plan §13, §14 — Execute payment webhook and refund failure scenarios
+- 13.05: locked plan §13, §14 — Execute stock checkout and subscription concurrency tests
+- 13.06: locked plan §13, §14 — Execute complete existing ERP regression suite
+- 13.07: locked plan §13, §14 — Execute SRS 1000-concurrent-user load test
+- 13.08: locked plan §13, §14 — Configure monitoring alerting and operational runbooks
+- 13.09: locked plan §13, §14 — Rehearse staging migration deployment and rollback
+- 13.10: locked plan §13, §14 — Execute pilot tenant UAT and controlled production rollout

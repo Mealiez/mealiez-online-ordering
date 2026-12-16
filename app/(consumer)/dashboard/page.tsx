@@ -3,17 +3,12 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { 
-  LayoutDashboard, 
-  Wallet, 
   CalendarDays, 
   ShoppingBag, 
-  User,
   ArrowRight,
   TrendingUp,
   UtensilsCrossed,
-  CheckCircle2,
-  Calendar,
-  AlertCircle
+  Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
@@ -34,7 +29,6 @@ import {
 
 export default function ConsumerDashboardPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [walletBalance, setWalletBalance] = useState(0.00);
   const [activePlan, setActivePlan] = useState<any>(null);
   const [totalOrders, setTotalOrders] = useState(0);
   const [recentOrders, setRecentOrders] = useState<any[]>([]);
@@ -45,46 +39,10 @@ export default function ConsumerDashboardPage() {
       const currentUser = await getClientUser();
       setUser(currentUser);
 
-      // 1. Load wallet balance
-      const cachedBalance = localStorage.getItem("mealiez_wallet_balance");
-      setWalletBalance(cachedBalance ? Number(cachedBalance) : 250.00);
-
-      // 2. Load active subscription
-      const storedSubs = localStorage.getItem("mealiez_mock_subscriptions");
-      if (storedSubs) {
-        try {
-          const subs = JSON.parse(storedSubs);
-          const active = subs.find((s: any) => s.status === "active");
-          if (active) setActivePlan(active);
-        } catch (e) {}
-      } else {
-        setActivePlan({
-          planName: "Weekly North Indian Deluxe Meal Plan",
-          tenantName: "Dilli Rasoi Mess",
-          endsAt: new Date(Date.now() + 4 * 24 * 60 * 60 * 1000).toLocaleDateString()
-        });
-      }
-
-      // 3. Load orders count & recent orders
-      const storedOrders = localStorage.getItem("mealiez_mock_orders");
-      if (storedOrders) {
-        try {
-          const orders = JSON.parse(storedOrders);
-          setTotalOrders(orders.length);
-          setRecentOrders(orders.slice(0, 3));
-        } catch (e) {}
-      } else {
-        setTotalOrders(1);
-        setRecentOrders([
-          {
-            id: "ord_init123",
-            tenantName: "Dilli Rasoi Mess",
-            status: "delivered",
-            total: 215.00,
-            placedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toLocaleDateString()
-          }
-        ]);
-      }
+      // 1. No mock wallet/subscription/order fallbacks; preserve read-only schedule prefs
+      setActivePlan(null);
+      setTotalOrders(0);
+      setRecentOrders([]);
 
       // 4. Load today's skipped calendar data
       const currentMonth = new Date().getMonth();
@@ -142,7 +100,7 @@ export default function ConsumerDashboardPage() {
       </div>
 
       {/* Grid Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Today's Meal status */}
         <Card className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
           <CardContent className="p-6 space-y-3">
@@ -181,24 +139,6 @@ export default function ConsumerDashboardPage() {
               <p className="text-[10px] text-gray-500 mt-1 truncate">
                 {activePlan ? `Expires: ${activePlan.endsAt}` : "Sign up in marketplace"}
               </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Wallet balance */}
-        <Card className="border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
-          <CardContent className="p-6 space-y-3">
-            <div className="flex justify-between items-start">
-              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Wallet Balance</span>
-              <Wallet className="w-4.5 h-4.5 text-indigo-500" />
-            </div>
-            <div>
-              <p className="font-extrabold text-2xl text-gray-900 dark:text-gray-100">
-                ₹{walletBalance.toFixed(2)}
-              </p>
-              <Link href="/wallet" className="text-[10px] text-blue-500 hover:underline font-bold mt-1 block">
-                Top Up Balance →
-              </Link>
             </div>
           </CardContent>
         </Card>
@@ -257,10 +197,6 @@ export default function ConsumerDashboardPage() {
             <CardContent className="p-5 flex flex-col gap-2.5">
               <Link href="/subscriptions" className="flex items-center justify-between p-3.5 rounded-xl border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-950 transition font-semibold text-sm">
                 <span>📅 Customize Delivery Dates</span>
-                <ArrowRight className="w-4 h-4 text-blue-500" />
-              </Link>
-              <Link href="/wallet" className="flex items-center justify-between p-3.5 rounded-xl border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-950 transition font-semibold text-sm">
-                <span>💳 Add Money to Wallet</span>
                 <ArrowRight className="w-4 h-4 text-blue-500" />
               </Link>
               <Link href="/account" className="flex items-center justify-between p-3.5 rounded-xl border dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-950 transition font-semibold text-sm">

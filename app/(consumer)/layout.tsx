@@ -7,7 +7,6 @@ import {
   UtensilsCrossed, 
   ShoppingBag, 
   User, 
-  Wallet, 
   History, 
   Calendar, 
   LayoutDashboard,
@@ -72,7 +71,6 @@ export default function ConsumerLayout({
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Subscriptions", href: "/subscriptions", icon: Calendar },
     { name: "Orders", href: "/orders", icon: History },
-    { name: "Wallet", href: "/wallet", icon: Wallet },
     { name: "Account", href: "/account", icon: User },
   ];
 

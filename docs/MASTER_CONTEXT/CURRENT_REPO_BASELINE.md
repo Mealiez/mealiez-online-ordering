@@ -1,0 +1,3 @@
+# Current repository baseline
+
+Existing main repository: https://github.com/Mealiez/mealiez-online-ordering. Prior connected audit confirmed empty LoginForm, tenant-required session, mutable user_metadata admin check, legacy guards, mock Stripe checkout, service-role checkout and non-atomic stock/order writes. Historical audit also reports partial marketplace/cart/orders, unsafe stock RPC, legacy join_mess, mock financial UI and incomplete Razorpay. These historical findings require rechecking at current HEAD. Full tracked inventory, live schema, ERP code and runtime tests remain unverified. No repository changes were made in creating this package. See bundled exported audit for detailed evidence.

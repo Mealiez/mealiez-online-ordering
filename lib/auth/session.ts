@@ -8,7 +8,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
-import { AuthUser, SuperAdminUser, TenantRole } from './roles'
+import { resolveSuperAdminUser, resolveTenantSessionUser } from './platform-admin'
+import { AuthUser, SuperAdminUser } from './roles'
 
 /**
  * getSession()
@@ -36,58 +37,8 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   const sessionData = await getSession()
   if (!sessionData) return null
 
-  const { user } = sessionData
-
-  // Super admin check
-  const isSuperAdmin =
-    user.user_metadata?.is_super_admin === true ||
-    user.app_metadata?.is_super_admin === true
-
-  if (isSuperAdmin) return null
-
-  const tenant_id = user.app_metadata?.tenant_id as string | undefined
-  if (!tenant_id) {
-    console.error('[AUTH] tenant_id missing from JWT')
-    return null
-  }
-
   const supabase = await createClient()
-  const { data: profile, error } = await supabase
-    .from('users')
-    .select(`
-      id, 
-      full_name, 
-      is_active, 
-      role, 
-      branch_id, 
-      avatar_url,
-      tenants (
-        logo_url
-      )
-    `)
-    .eq('auth_id', user.id)
-    .single()
-
-  if (error || !profile || profile.is_active === false) {
-    return null
-  }
-
-  // Source of truth for role:
-  // Note: 'owner' is mapped to 'admin' for backward compatibility during transition
-  let finalRole = profile.role
-  if (finalRole === 'owner') finalRole = 'admin'
-
-  return {
-    id: profile.id,
-    auth_id: user.id,
-    tenant_id,
-    role: finalRole as TenantRole,
-    full_name: profile.full_name,
-    is_active: profile.is_active,
-    branch_id: profile.branch_id,
-    avatar_url: profile.avatar_url,
-    tenant_logo: (profile.tenants as any)?.logo_url
-  }
+  return resolveTenantSessionUser(supabase, sessionData.user)
 }
 
 /**
@@ -96,21 +47,11 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
  */
 export async function getSuperAdminUser(): Promise<SuperAdminUser | null> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const { data: { user }, error } = await supabase.auth.getUser()
 
-  if (!user) return null
+  if (error || !user) return null
 
-  const isSuperAdmin =
-    user.user_metadata?.is_super_admin === true ||
-    user.app_metadata?.is_super_admin === true
-
-  if (!isSuperAdmin) return null
-
-  return {
-    id:             user.id,
-    email:          user.email ?? '',
-    is_super_admin: true
-  }
+  return resolveSuperAdminUser(supabase, user)
 }
 
 /**

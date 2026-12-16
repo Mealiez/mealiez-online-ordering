@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { withCors } from '@/lib/api/middleware'
+import { isVerifiedPlatformAdmin } from '@/lib/auth/platform-admin'
 
 const apiError = (message: string, status: number = 500, details?: any) => {
   return withCors(NextResponse.json({ error: message, details }, { status }))
@@ -40,7 +41,7 @@ export async function GET(request: Request) {
     const callerTenantId = user.app_metadata?.tenant_id
 
     const isStaff = ['owner', 'admin', 'manager'].includes(userRole)
-    const isSuperAdmin = userRole === 'super_admin'
+    const isSuperAdmin = await isVerifiedPlatformAdmin(supabase, user.id)
 
     if (!isStaff && !isSuperAdmin) {
       return apiError('Forbidden: Only staff or support can access customer directory', 403)
