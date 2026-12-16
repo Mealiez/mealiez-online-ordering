@@ -1,4 +1,4 @@
-import { resend } from './resend';
+import { resolveSafeEmailSender, sendContainedEmail } from './resend';
 import { getInviteEmailTemplate } from './templates/invite';
 
 export async function sendInviteEmail(
@@ -11,11 +11,11 @@ export async function sendInviteEmail(
   let retries = 3;
   let lastError;
 
-  const emailAddress = process.env.EMAIL_FROM || "no-reply@notify.mealiez.in";
+  const emailAddress = resolveSafeEmailSender();
 
   while (retries > 0) {
     try {
-      const { data, error } = await resend.emails.send({
+      const { error } = await sendContainedEmail({
         from: `Mealiez <${emailAddress}>`,
         to: userEmail,
         subject: 'Welcome to Mealiez',
@@ -23,6 +23,9 @@ export async function sendInviteEmail(
       });
 
       if (error) {
+        if (error.message.includes('BLOCKED') || error.message.includes('NON_PROD') || error.message.includes('MISSING_RESEND_API_KEY')) {
+          return { success: false, error: new Error(error.message) };
+        }
         throw new Error(error.message);
       }
       

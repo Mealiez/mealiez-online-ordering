@@ -1,4 +1,4 @@
-import { resend } from './resend';
+import { resolveSafeEmailSender, sendContainedEmail } from './resend';
 import { getOtpEmailTemplate } from './templates/otp';
 import { createAdminClient } from '@/lib/supabase/admin';
 
@@ -22,12 +22,12 @@ export async function sendOtpEmail(email: string, type: 'registration' | 'email_
 
   if (dbError) throw dbError;
 
-  // 3. Send via Resend
+  // 3. Send via fail-closed Resend wrapper
   const template = getOtpEmailTemplate(otp, type);
-  
-  const emailAddress = process.env.EMAIL_FROM || 'no-reply@notify.mealiez.in';
-  
-  const { error: resendError } = await resend.emails.send({
+
+  const emailAddress = resolveSafeEmailSender();
+
+  const { error: resendError } = await sendContainedEmail({
     from: `Mealiez <${emailAddress}>`,
     to: email,
     subject: type === 'registration' ? 'Verify your Mealiez account' : 'Confirm your email change',
