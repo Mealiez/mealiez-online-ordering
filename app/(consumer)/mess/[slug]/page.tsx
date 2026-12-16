@@ -6,7 +6,7 @@ import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
 import MenuItemCard from '@/components/marketplace/MenuItemCard'
-import { Star, MapPin, Sparkles, BookOpen } from 'lucide-react'
+import { MapPin, Sparkles, BookOpen } from 'lucide-react'
 
 export const revalidate = 30 // SSR cache configuration for SEO and speed
 
@@ -145,7 +145,7 @@ export default async function MessPage({ params }: { params: { slug: string } })
   const data = await getMessData(params.slug)
   if (!data) notFound()
 
-  const { tenant, menu, rating, plans } = data
+  const { tenant, menu, plans } = data
   const coverFallback = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80"
 
   return (
@@ -170,12 +170,6 @@ export default async function MessPage({ params }: { params: { slug: string } })
                 <Badge key={c} variant="secondary" className="px-3 py-1 text-xs font-semibold">{c}</Badge>
               ))}
             </div>
-          </div>
-          <div className="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 min-w-[140px] text-center flex flex-col justify-center shrink-0">
-            <div className="text-3xl font-extrabold text-gray-900 dark:text-white flex items-center justify-center gap-1">
-              <Star className="w-6 h-6 fill-yellow-400 text-yellow-400" /> {rating.average.toFixed(1)}
-            </div>
-            <p className="text-gray-400 text-xs mt-1.5 font-medium">{rating.count} ratings</p>
           </div>
         </div>
       </section>
@@ -258,24 +252,6 @@ export default async function MessPage({ params }: { params: { slug: string } })
             ))}
           </div>
         )}
-      </section>
-
-      {/* Reviews */}
-      <section className="pt-10 border-t border-gray-200 dark:border-gray-800 space-y-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">Customer Reviews</h2>
-            <p className="text-gray-400 text-xs mt-1">See what other food lovers say about {tenant.name}</p>
-          </div>
-          <Link href={`/mess/${tenant.slug}/review`}>
-            <Button variant="outline" className="min-h-[40px] px-5 font-bold rounded-xl text-xs">
-              Write a Review
-            </Button>
-          </Link>
-        </div>
-        <div className="bg-gray-50 dark:bg-gray-900/30 rounded-2xl p-8 text-center border border-gray-250/50 dark:border-gray-800 text-gray-500 text-sm leading-relaxed max-w-xl mx-auto">
-          ⭐ No reviews yet. Be the first to try their meals and leave feedback!
-        </div>
       </section>
     </div>
   )

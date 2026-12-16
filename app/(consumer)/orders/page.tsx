@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { History, RefreshCw, ChevronDown, ChevronUp, ShoppingBag, Calendar, Star, CheckCircle, ArrowRight } from "lucide-react";
+import { History, RefreshCw, ChevronDown, ChevronUp, ShoppingBag, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -233,16 +233,6 @@ export default function OrdersPage() {
                         >
                           Reorder Items
                         </Button>
-                        {order.status === "delivered" && (
-                          <Link href={`/marketplace`} onClick={(e) => e.stopPropagation()}>
-                            <Button 
-                              size="sm"
-                              className="h-9 px-4 font-semibold text-xs bg-blue-600 hover:bg-blue-700 text-white"
-                            >
-                              <Star className="w-3.5 h-3.5 mr-1 text-yellow-300 fill-yellow-300" /> Write Review
-                            </Button>
-                          </Link>
-                        )}
                       </div>
                     </div>
                   </div>
